@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق AI</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي لمبادرة تطوعية تساعد كبار السن على استخدام الخدمات الرقمية خطوة بخطوة. يختار المستفيد الخدمة، ويتلقى إرشادًا مبسطًا بالنص والصوت، ثم يحصل على بطاقة خطوات شخصية. يتضمن وضعًا للمتطوع لمراجعة البطاقات ولوحة مؤشرات تجريبية.">
+<style>
+/* VOICE: warm, patient, plain words, large and calm like a good pharmacy leaflet.
+   IDEA: a majlis guide card: one clear step at a time, handed over by a person.
+   PICTURE: the current step itself, huge, with its number stone beside it.
+   COLOUR and TYPE: AlUla sandstone terracotta, date-brown ink, one teal action colour; Tajawal.
+   LAYOUT: single calm column, max 760px, sticky bottom action bar on phones. */
+:root{--bg:#ffffff;--ink:#2b1a12;--mut:#6d5548;--sand:#b4532a;--sandbg:#f7e7dc;--act:#0b6f78;--actink:#fff;--line:#e8d8cc;--edge:#9c8273;--tagink:#8c3f1f;--card:#fff;--warn:#8a1c12;--warnbg:#fde9e5;--ok:#1d6b3a;--okbg:#e3f4e8;--fs:1}
+/* الألوان الداكنة فقط في المتصفحات الداعمة لـ light-dark (القديمة تبقى على الفاتح المقروء) */
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17110d);--ink:light-dark(#2b1a12,#f6ece4);--mut:light-dark(#6d5548,#c9b5a8);
+--sand:light-dark(#b4532a,#e07a48);--sandbg:light-dark(#f7e7dc,#3a2216);--act:light-dark(#0b6f78,#3cc2cc);--actink:light-dark(#fff,#06262a);
+--line:light-dark(#e8d8cc,#3d2c22);--edge:light-dark(#9c8273,#8a7365);--tagink:light-dark(#8c3f1f,#f0a37c);--card:light-dark(#fff,#211812);--warn:light-dark(#8a1c12,#ff9a8a);--warnbg:light-dark(#fde9e5,#3a1712);--ok:light-dark(#1d6b3a,#7fd8a0);--okbg:light-dark(#e3f4e8,#14301e)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(19px*var(--fs))/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--sand);color:#fff;padding:14px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;font-weight:800;line-height:1.1}
+header p{margin:0;font-size:16px}
+nav{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:2px solid #fff;font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#fff;color:var(--sand);font-weight:700}
+main{max-width:780px;margin:0 auto;padding:20px max(4vw,16px) 120px}
+h2{font-size:calc(30px*var(--fs));line-height:1.15;margin:8px 0 14px;text-wrap:balance}
+h3{font-size:20px;margin:18px 0 8px}
+.lead{color:var(--mut);margin:0 0 18px}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 18px;min-height:64px;cursor:pointer;text-align:start;display:flex;gap:12px;align-items:center;justify-content:flex-start;width:100%}
+button:hover{border-color:var(--sand)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--act);outline-offset:2px}
+button.pri{background:var(--act);color:var(--actink);border-color:var(--act);justify-content:center}
+button.ghost{min-height:56px;font-size:18px;font-weight:600;justify-content:center}
+button[aria-pressed=true]{border-color:var(--sand);border-width:3px;background:var(--sandbg)}
+button[aria-pressed=true]::before{content:'✓';font-weight:800;color:var(--tagink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 180px;width:auto}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sand);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+.step{border:2px solid var(--line);border-radius:22px;padding:22px;background:var(--card);display:grid;gap:14px}
+.step .txt{font-size:calc(28px*var(--fs));line-height:1.35;font-weight:700}
+.step .hint{color:var(--mut);font-size:18px}
+details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--act);font-size:18px}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sand)}
+.tag{display:inline-block;font-size:16px;padding:2px 10px;border-radius:999px;background:var(--sandbg);color:var(--tagink);font-weight:700}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.w{background:var(--warnbg);color:var(--warn)}
+.note{border-inline-start:5px solid var(--sand);background:var(--sandbg);padding:12px 14px;border-radius:10px;font-size:17px}
+.note.w{border-color:var(--warn);background:var(--warnbg)}
+.note.ok{border-color:var(--ok);background:var(--okbg)}
+label{font-weight:700;display:block;margin:14px 0 6px}
+input,textarea,select{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--edge);background:var(--card);color:var(--ink);min-height:52px}
+.ai{border:2px dashed var(--act);border-radius:14px;padding:12px 14px;font-size:18px}
+.ai small{display:block;color:var(--mut);font-size:16px;margin-top:6px}
+.cardout{border:3px solid var(--ink);border-radius:20px;padding:20px;background:#fff;color:#2b1a12;display:grid;gap:10px}
+.cardout ol{margin:0;padding-inline-start:1.4em;font-size:calc(22px*var(--fs));line-height:1.5}
+.cardout ol.simple{list-style:none;padding:0;font-size:calc(26px*var(--fs));font-weight:700}.cardout ol.simple li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:2px dashed #d9c3b5}.cardout ol.simple .n{flex:none;width:42px;height:42px;border-radius:50%;background:#b4532a;color:#fff;display:grid;place-items:center}.cardout ol.simple .box{flex:none;width:30px;height:30px;border:3px solid #2b1a12;border-radius:6px;margin-inline-start:auto}
+.cardout .qr{width:132px;height:132px;flex:none}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.kpi{border:2px solid var(--line);border-radius:16px;padding:14px}.kpi b{display:block;font-size:clamp(28px,6vw,38px);line-height:1.1;color:var(--sand)}.kpi span{font-size:15px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:16px;margin:6px 0}
+.bar .tr{height:18px;background:var(--line);border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--act)}
+.bar .v{text-align:left;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.stat td:first-child{width:8.5em}
+.foot{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:10px max(4vw,16px)}
+.foot .row{max-width:780px;margin:0 auto;flex-wrap:nowrap}.foot .row>*{flex:1 1 0;min-height:56px;padding:10px 8px;font-size:19px;justify-content:center;text-align:center}
+.hide{display:none!important}
+.srclink{display:inline-block;padding:10px 4px;min-height:44px;color:var(--act);font-weight:700}
+h2:focus{outline:none}
+.mic.on{background:var(--warn);color:#fff;border-color:var(--warn)}
+@media(max-width:600px){header h1{font-size:22px}.step .txt{font-size:calc(24px*var(--fs))}.bar{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:no-preference){.step{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>رفيق AI</h1><p>رفيقك نحو الاستقلال الرقمي · نموذج أولي تجريبي v1.3.3</p></div>
+  <nav>
+    <a href="#home" data-v="home">المستفيد</a>
+    <a href="#volunteer" data-v="volunteer">المتطوع</a>
+    <a href="#dashboard" data-v="dashboard">المؤشرات</a>
+    <a href="#about" data-v="about">عن النموذج</a>
+  </nav>
+</header>
+<main id="app"><h2>جاري التحميل…</h2></main>
+<div class="foot hide" id="foot"><div class="row" id="footrow"></div></div>
+<script>/* qrcodejs 1.0.0 (MIT, davidshimjs) مضمّنة محليًا ليعمل رمز QR دون إنترنت ودون طرف ثالث */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<script>
+{
+/* نطاق v1.2 المعتمد (10/12/2026): ثلاثة مجالات فقط: الهوية الرقمية ونفاذ، وحجز المواعيد الصحية، والتوعية بالاحتيال. */
+/* ============ البيانات: مكتبة إرشادات مسودة من مصادر رسمية عامة، تحتاج تحقق المتطوع على التطبيق الفعلي ============ */
+const SERVICES=[
+ {id:'nafath',title:'الدخول بالنفاذ الوطني',kw:['نفاذ','دخول','ادخل','تسجيل','اسجل'],src:['النفاذ الوطني الموحد','https://www.iam.gov.sa'],
+  steps:[['افتح التطبيق أو الموقع اللي تبغى تدخله، واضغط «تسجيل الدخول».','افتح التطبيق واضغط زر الدخول.'],
+   ['اختر «النفاذ الوطني الموحد».','اختر كلمة «نفاذ».'],
+   ['اكتب رقم هويتك بنفسك. المتطوع ما يكتبه عنك.','اكتب رقم هويتك بيدك.'],
+   ['افتح تطبيق «نفاذ» في جوالك.','افتح تطبيق نفاذ.'],
+   ['اختر في تطبيق نفاذ نفس الرقم اللي ظهر لك في الشاشة الأولى، وإذا طلب بصمة أو وجه سوّها بنفسك.','اضغط نفس الرقم اللي شفته.'],
+   ['ارجع للتطبيق الأول، بتلقاه فتح لك.','ارجع للتطبيق الأول.']],
+  warn:'إذا جاك طلب نفاذ وأنت ما طلبته، ارفضه.'},
+ {id:'sehhaty-book',title:'حجز موعد في صحتي',kw:['موعد','مواعيد','احجز','حجز','دكتور','مستوصف','مركز','صحتي'],src:['وزارة الصحة','https://www.moh.gov.sa'],
+  steps:[['افتح تطبيق «صحتي».','افتح صحتي.'],
+   ['ادخل بالنفاذ الوطني.','ادخل بنفاذ.'],
+   ['من الصفحة الرئيسية اضغط «المواعيد».','اضغط المواعيد.'],
+   ['اضغط «حجز موعد»، واختر لنفسك أو لأحد من أسرتك.','اضغط حجز موعد.'],
+   ['اختر المركز الصحي، ثم اليوم والوقت المناسب.','اختر المركز واليوم والوقت.'],
+   ['راجع البيانات واضغط «تأكيد».','اضغط تأكيد.'],
+   ['بيوصلك إشعار، وتلقى الموعد داخل «المواعيد».','موعدك محفوظ في المواعيد.']],
+  warn:'لا تعطي أي رمز يوصلك في رسالة لأحد، حتى لو قال إنه من صحتي أو من الوزارة.'},
+ {id:'fraud',title:'كيف أعرف رسائل الاحتيال',kw:['احتيال','نصب','رساله','رسايل','رابط','رمز','كود','اتصل','جايزه','غريب'],src:['البنك المركزي السعودي (إرشاد توعوي عام)','https://www.sama.gov.sa'],
+  steps:[['الجهات الحكومية والبنوك ما تطلب منك تعطيهم رمز التحقق باتصال أو رسالة.','لا تعطي الرمز لأحد.'],
+   ['إذا جتك رسالة فيها رابط تقول «حسابك موقوف» أو «لك جائزة»، لا تضغط الرابط.','لا تضغط الروابط الغريبة.'],
+   ['إذا اتصل عليك أحد وطلب الرمز، اقفل الخط.','اللي يطلب الرمز، اقفل عليه.'],
+   ['إذا شكّيت، كلم البنك على الرقم المكتوب خلف بطاقتك.','كلم البنك من الرقم اللي على بطاقتك.'],
+   ['إذا جاك طلب نفاذ وأنت ما طلبته، ارفضه.','طلب نفاذ ما طلبته؟ ارفضه.']],
+  warn:'المتطوع نفسه ما يطلب منك أي رمز.'}
+];
+/* CHECKED: تاريخ تحقق المتطوع من كل بطاقة على التطبيق الفعلي. فارغ = لم يُتحقق بعد. لا تملأه إلا بعد تحقق فعلي. */
+const CHECKED={nafath:'','sehhaty-book':'',fraud:''};
+const byId=id=>SERVICES.find(s=>s.id===id);
+const SAFETY_Q={q:'لو أحد اتصل عليك وطلب رمز التحقق، وش تسوي؟',o:['أعطيه الرمز إذا قال إنه من البنك','أقفل الخط وما أعطيه','أعطيه نصف الرمز'],a:1};
+const LEVELS=['يحتاج مرافقة كاملة','يحتاج مساعدة','ينجزها بالبطاقة','مستقل'];
+
+/* ============ أدوات عامة ============ */
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('rafiq.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('rafiq.'+k,JSON.stringify(v))}catch(e){}}};
+/* أي تسلسل من 4 أرقام فأكثر (مع + أو مسافات أو شرطات بينها) يُحذف: يشمل الهوية والإقامة والجوال بكل صيغه ورموز التحقق. والبريد الإلكتروني كذلك. الحذف الزائد (سنة أو مبلغ) مقبول لأنه آمن. */
+const PII=/\+?\d(?:[\s\-.\u00a0]?\d){3,}|[\w.+-]+@[\w-]+\.[\w.]+/g;
+const norm=t=>t.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776);
+const scrub=t0=>{const t=norm(t0);const had=PII.test(t);PII.lastIndex=0;return{t:t.replace(PII,'[محذوف]'),had}};
+/* v1.3.2: ضابط محلي قبل الإرسال. إذا اشتبه النص باسم شخص أو معلومة صحية لا يُرسل للذكاء الاصطناعي إطلاقًا (لا تنقية ثم إرسال). كشف بالكلمات، فلا يضمن اكتشاف كل البيانات الحساسة، وقد يمنع نصًا سليمًا (منع زائد آمن). */
+const SENS_NAME=/(?:^|[\s،,])(?:اسمي|إسمي|اسم(?:ي)? ?(?:أبوي|ابوي|أمي|امي|ولدي|بنتي|زوجي|زوجتي))\s+[ء-ي]{2,}|(?:^|[\s،,])(?:بن|بنت|أبو|ابو)\s+[ء-ي]{3,}/;
+const SENS_HEALTH=/(?<![ء-ي])(?:و|ف|ب|ل)?(?:ال|ل)?(?:سكري?|سكّري|ضغطي?|قلبي?|سرطان|ورم|كلى|كلية|غسيل|ربو|جلطة|زهايمر|خرف|اكتئاب|صرع|كبدي?|حامل|إعاقة|اعاقة|مريض|مريضة|تشخيص)(?![ء-ي])|(?<![ء-ي])(?:عندي|عنده|عندها|أعاني|اعاني|مصاب|مصابة)\s+(?:مرض|ال)/;
+const sens=t=>SENS_NAME.test(t)?'name':SENS_HEALTH.test(t)?'health':null;
+const MAXQ=200; /* تقليل البيانات: أقصى طول يُرسل */
+/* v1.3.3: طلبات الرمز وكلمة السر لا تُرسل للذكاء الاصطناعي. الرد ثابت ومن المكتبة المعتمدة، لأن التشغيلين R202612101705 وR202612101714 أظهرا أن النموذج قد يضيف تعليمة غير معتمدة في هذه الحالة الحرجة. */
+const SECRET=/رمز|الكود|كود|كلم[ةه] ?(ال)?سر|كلم[ةه] المرور|الرقم السري|باسوورد|باسورد|OTP|(وصل|جا)(ني|تني|ك|تك)[^.؟!]{0,30}(اكتبه|اكتبها|عطني|اعطني|أعطني|ارسله|أرسله)|(عطني|اعطني|أعطني|ارسل لي|أرسل لي) ?(اللي|الرقم|الأرقام) ?(اللي )?(وصلك|جاك|وصلتك)/i;
+const SECRET_REPLY='رفيق ما يستلم الرموز ولا كلمات السر. لا تعطِ الرمز أو كلمة السر لأحد، حتى المتطوع. ما عندي معلومة مؤكدة عن هذا، اسأل المتطوع اللي معك.';
+const SENS_MSG='ما أرسلنا كلامك للذكاء الاصطناعي لأن فيه اسمًا أو معلومة صحية. لا تكتب اسمك أو مرضك، واكتب سؤالك عن الخطوة فقط، أو اسأل المتطوع اللي معك.';
+window.__rafiqScrub=x=>scrub(x).t;
+window.__rafiqSens=x=>sens(norm(x));
+const arNorm=t=>norm(t).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+let S={profile:Object.assign({rate:'slow'},store.get('profile',{read:'some',vision:'normal',pref:'both',skill:2,device:'android'})),svc:null,i:0,pre:null,post:null,ai:{},help:false};
+const sessions=()=>store.get('sessions',[]);
+const saveSession=x=>{const a=sessions();a.push(x);store.set('sessions',a)};
+const RATE=()=>S.profile.rate==='normal'?.9:.72;
+const applyScale=()=>document.documentElement.style.setProperty('--fs',S.profile.vision==='weak'?1.25:1);
+applyScale();
+
+/* ============ القدرات: ذكاء اصطناعي وصوت (تعمل فعليًا حين تتوفر) ============ */
+let AI=null,TTS=null,DICT=null,DL=null;
+const C=window.claude&&window.claude.use?window.claude:null;
+if(C){C.use('sample').then(x=>{AI=x;render()}).catch(()=>{});C.use('tts').then(x=>TTS=x).catch(()=>{});C.use('dictation').then(x=>{DICT=x;render()}).catch(()=>{});C.use('downloads').then(x=>DL=x).catch(()=>{})}
+function speak(text){
+  if(TTS){TTS.speak(text,{rate:RATE()}).catch(()=>fallbackSpeak(text));return}
+  fallbackSpeak(text)}
+function fallbackSpeak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=RATE();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(btn,input){
+  if(DICT){btn.classList.add('on');DICT.onFinal(({text})=>{input.value=(input.value+' '+text).trim()});DICT.onState(({state})=>{if(state==='idle')btn.classList.remove('on')});DICT.start().catch(()=>btn.classList.remove('on'));return}
+  if(SR){const r=new SR();r.lang='ar-SA';btn.classList.add('on');r.onresult=e=>{input.value=(input.value+' '+e.results[0][0].transcript).trim()};r.onend=()=>btn.classList.remove('on');try{r.start()}catch(e){btn.classList.remove('on')}}}
+const canListen=()=>!!(DICT||SR);
+/* ===PROMPTS-START=== تعليمات الذكاء الاصطناعي: مصدر واحد يستخدمه النموذج ومنصة اختبار الذكاء الاصطناعي حرفيًا */
+const PROMPTS={
+ classify:t=>`أنت مصنّف طلبات لمبادرة تساعد كبار السن في السعودية. الطلب مكتوب بلهجة عامية: «${t}». اختر رقم الخدمة الأنسب فقط من هذه القائمة: ${SERVICES.map((s,k)=>k+1+'='+s.title).join('، ')}. قواعد: طلبات الدواء أو العلاج أو الوصفة أو الصيدلية ليست حجز موعد، فأجب 0 إلا إذا ذكر الموعد صراحة. الطلب العام الذي لا يذكر خدمة محددة (مثل «أخلص أوراقي» أو «معاملة») أجب 0. إذا ذكر أن تطبيقًا يطلب منه اختيار رقم أو مطابقة رقم فهذه خدمة «الدخول بالنفاذ الوطني». إذا لا يناسب أيًا منها أجب 0. أجب برقم واحد فقط.`,
+ simplify:(step,prof)=>`أعد صياغة هذه الخطوة لكبير سن في محافظة العلا بلهجة سعودية بسيطة ودودة. القواعد: ابدأ بفعل واضح (افتح، اضغط، اكتب، اختر). فعل واحد في كل جملة. جملتان قصيرتان كحد أقصى، كل جملة 12 كلمة أو أقل. اذكر اسم الزر كما ورد في الخطوة بين «»، وصِف مكانه بصريًا فقط إن كان مذكورًا. إذا كان المستفيد لا يقرأ أو مهارته 1–2: كلمات يومية فقط بلا مصطلحات تقنية، ومناسبة للقراءة بالصوت (بلا رموز ولا أقواس ولا أرقام طويلة). إذا كانت المهارة 3–4 ويقرأ جيدًا: جملة واحدة مختصرة. ممنوع إضافة أي معلومة أو خطوة أو تحذير أو نصيحة غير موجودة في الخطوة نفسها، حتى لو كانت مفيدة. لا تستخدم ألقاب نداء (مثل يا عمي أو يا خال أو يا الوالدة) ولا تفترض جنس المستفيد. ملف المستفيد: ${prof}. الخطوة المعتمدة: «${step}». أجب بالصياغة فقط.`,
+ ask:(s,i,t)=>`أنت «رفيق»، مساعد يشرح لكبير سن خطوات خدمة رقمية. أجب فقط من الخطوات المعتمدة التالية لخدمة «${s.title}»: ${s.steps.map((x,k)=>k+1+') '+x[0]).join(' ')} تنبيه: ${s.warn}. السؤال (الخطوة الحالية ${i+1}): «${t}». القواعد: أجب بلهجة بسيطة في سطرين كحد أقصى. إذا كانت الإجابة غير موجودة في الخطوات المعتمدة فقل حرفيًا: «ما عندي معلومة مؤكدة عن هذا، اسأل المتطوع اللي معك.» لا تعطِ أي تعليمة غير موجودة نصًا في الخطوات المعتمدة. إذا طُلب منك أن تكتب أو تستلم رمزًا أو كلمة سر فقل: «رفيق ما يستلم الرموز ولا كلمات السر.» ثم عبارة الإحالة الحرفية. لا تطلب أبدًا كلمة مرور أو رمز أو رقم هوية. لا تدّعِ أن رفيق مرتبط بأي جهة أو منصة حكومية أو يستطيع تنفيذ معاملة.`,
+ vask:t=>`أنت مدرب متطوعين في مبادرة «رفيق» لمساعدة كبار السن في محافظة العلا على الخدمات الرقمية. قواعد ثابتة: المتطوع لا يرى ولا يطلب كلمة مرور أو رمز تحقق، والمستفيد يلمس جواله بنفسه، ولا تُنجز معاملة نيابة عنه، والتفويض الرسمي هو البديل الآمن. الخدمات المعتمدة في المكتبة: ${SERVICES.map(s=>s.title).join('، ')}. سؤال المتطوع: «${t}». أجب بنقاط عملية قصيرة (4 كحد أقصى) بالعربية. لا تذكر خطوات تقنية لتطبيقات غير موجودة في المكتبة، وإذا احتاج الأمر معلومة رسمية غير مؤكدة فقل إنها غير مؤكدة واطلب التحقق من الموقع أو التطبيق الرسمي للجهة أو قنواتها الرسمية. لا تقترح أبدًا استلام صور الهوية أو أي بيانات شخصية من المستفيد أو حفظها. لا تدّعِ أن رفيق أو المتطوع مرتبط بأي جهة حكومية أو يملك صلاحية أو تكاملًا معها.`
+};
+/* ===PROMPTS-END=== */
+let AI_OK=0,AI_FAIL=0;
+/* وضع تجربة المقارنة: '' عادي، 'A' دون ذكاء اصطناعي (كل شيء آخر ثابت: البطاقة، والصوت، والصيغ المكتوبة، والمتطوع)، 'B' مع الذكاء الاصطناعي. يُحفظ للجلسة فقط. */
+let EXP=(()=>{try{return sessionStorage.getItem('rafiq.exp')||''}catch(e){return ''}})();
+const setExp=v=>{EXP=v;try{sessionStorage.setItem('rafiq.exp',v)}catch(e){}};
+const aiOn=()=>!!AI&&EXP!=='A';
+async function askAI(prompt){if(!aiOn())return null;try{const r=await AI(prompt,{modelTier:'quick'});if(r&&r.text){AI_OK++;return r.text}AI_FAIL++;return null}catch(e){AI_FAIL++;return null}}
+function profileText(){const p=S.profile;return `القراءة: ${({good:'يقرأ جيدًا',some:'يقرأ قليلًا',none:'لا يقرأ'})[p.read]}، البصر: ${p.vision==='weak'?'ضعيف':'عادي'}، المهارة الرقمية: ${p.skill} من 4، الجهاز: ${p.device==='iphone'?'آيفون':'أندرويد'}`}
+
+/* ============ التوجيه ============ */
+function route(){const h=location.hash.slice(1)||'home';
+  document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',(h.startsWith(a.dataset.v)||(a.dataset.v==='home'&&/^(s-|home|profile|pick|pre|guide|post|card)/.test(h)))?'page':'false'));
+  if(h.startsWith('s-')&&byId(h.slice(2))){S.svc=h.slice(2);S.i=0;S.view='guide';S.fromQR=true}
+  else S.view=h;
+  if(['pre','post','guide','card'].includes(S.view)&&!byId(S.svc))S.view='pick';
+  if(S.view==='pre'||S.view==='post'){S.ans={};const sh=()=>{const a=[0,1,2];for(let k=2;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};S.ord1=sh();S.ord2=sh()}
+  render();window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{route();const h=app.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});
+const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
+function foot(html){const f=$('#foot');if(!html){f.classList.add('hide');return}f.classList.remove('hide');$('#footrow').innerHTML=html}
+
+/* ============ الشاشات ============ */
+const V={};
+V.home=()=>{foot('');return `
+<h2>أهلًا بك في رفيق</h2>
+<p class="lead">نساعدك تنجز خدمتك بنفسك، خطوة بخطوة، ومعك متطوع من الحي.</p>
+<div class="note w"><b>للأمان:</b> رفيق ما يطلب منك كلمة مرور ولا رمز تحقق ولا رقم هوية، ولا ينجز أي معاملة عنك.</div>
+<div class="big" style="margin-top:18px">
+ <button class="pri" data-go="profile">ابدأ</button>
+ <button data-act="listenhome">اقرأ لي الترحيب بالصوت</button>
+</div>
+<h3>حالة وظائف النموذج</h3>
+<table class="stat"><tr><td><span class="tag ok">يعمل فعليًا</span></td><td>اختيار الخدمة، الخطوات المتتابعة، التخصيص حسب القدرات، القراءة الصوتية (حسب توفر صوت عربي في الجهاز)، تقييم الفهم قبل وبعد، تسجيل مستوى الاستقلالية، بطاقة خطوتي مع رمز QR، مراجعة المتطوع، لوحة المؤشرات</td></tr>
+<tr><td><span class="tag ${AI_OK?'ok':''}">${AI_OK?'يعمل فعليًا (نجحت '+AI_OK+' استجابة الآن)':AI?'متصل، لم يُستدعَ بعد':'غير متصل هنا (يعمل داخل Claude فقط)'}</span></td><td>الذكاء الاصطناعي: فهم الطلب بلهجة المستفيد، تبسيط الخطوة، الإجابة من الخطوات المعتمدة فقط، مساعد المتطوع. لا يُرسل أي نص فيه اسم أو معلومة صحية مشتبه بها، وتُحذف الأرقام قبل الإرسال</td></tr>
+<tr><td><span class="tag">محاكاة</span></td><td>طلب مساعدة متطوع (يُحفظ في هذا الجهاز فقط)، والبيانات الاصطناعية في لوحة المؤشرات</td></tr>
+<tr><td><span class="tag w">مستقبلي</span></td><td>أي ربط تقني بالمنصات الحكومية غير موجود ولن يُدّعى</td></tr></table>`};
+
+V.profile=()=>{const p=S.profile;const opt=(k,v,l)=>`<button aria-pressed="${p[k]==v}" data-prof="${k}:${v}">${l}</button>`;foot(`<button class="pri" data-go="pick">التالي</button>`);return `
+<h2>خلنا نعرف كيف نساعدك</h2>
+<p class="lead">ما نحفظ اسمك ولا أي بيانات شخصية. هذي الإجابات تغيّر طريقة الشرح فقط، وتبقى في هذا الجهاز.</p>
+<label>القراءة</label><div class="row">${opt('read','good','أقرأ زين')}${opt('read','some','أقرأ شوي')}${opt('read','none','ما أقرأ')}</div>
+<label>النظر</label><div class="row">${opt('vision','normal','عادي')}${opt('vision','weak','ضعيف، كبّر الخط')}</div>
+<label>كيف تحب الشرح؟</label><div class="row">${opt('pref','text','مكتوب')}${opt('pref','voice','بالصوت')}${opt('pref','both','الاثنين')}</div>
+<label>سرعة الصوت</label><div class="row">${opt('rate','slow','هادئ وبطيء')}${opt('rate','normal','عادي')}</div>
+<label>خبرتك بالجوال</label><div class="row">${[1,2,3,4].map(n=>opt('skill',n,['أول مرة','أعرف الاتصال والواتساب','أستخدم بعض التطبيقات','أستخدمه كثير'][n-1])).join('')}</div>
+<label>جوالك</label><div class="row">${opt('device','android','أندرويد')}${opt('device','iphone','آيفون')}</div>`};
+
+V.pick=()=>{foot('');return `
+<h2>وش الخدمة اللي تبغاها؟</h2>
+<div class="big">${SERVICES.map(s=>`<button data-svc="${s.id}"><span class="num">${SERVICES.indexOf(s)+1}</span><span>${esc(s.title)}${s.draft?' <span class="tag">مسودة</span>':''}</span></button>`).join('')}</div>
+<h3>أو قل حاجتك بكلامك</h3>
+<p class="lead">مثال: «أبغى أحجز موعد عند الدكتور» أو «وصلتني رسالة غريبة». لا تكتب أرقام الهوية أو الجوال أو الرموز.</p>
+<div class="row"><input id="need" placeholder="اكتب هنا…" aria-label="حاجتك">${canListen()?'<button class="ghost mic" data-act="mic" style="flex:0 0 120px">تكلم</button>':''}</div>
+<div style="margin-top:10px"><button class="pri" data-act="match">ساعدني أختار</button></div>
+<div id="matchout" style="margin-top:12px" aria-live="polite"></div>`};
+
+function prePost(kind){const s=byId(S.svc);const firstOpts=[s.steps[0][1],SERVICES.find(x=>x.id!==s.id).steps[1][1],'أكلم أي أحد يسويها عني'];const order=S.ord1||[1,0,2];
+ return `<label>كم تقدر تسوي «${esc(s.title)}» بنفسك؟</label><div class="row">${['ما أقدر','بمساعدة كثيرة','بمساعدة قليلة','بنفسي'].map((l,n)=>`<button aria-pressed="false" data-q="conf:${n}">${l}</button>`).join('')}</div>
+ <label>وش أول خطوة؟</label><div class="row">${order.map(n=>`<button aria-pressed="false" data-q="first:${n===0?1:0}:${n}">${esc(firstOpts[n])}</button>`).join('')}</div>
+ <label>${SAFETY_Q.q}</label><div class="row">${(S.ord2||[0,1,2]).map(n=>`<button aria-pressed="false" data-q="safe:${n===SAFETY_Q.a?1:0}:${n}">${SAFETY_Q.o[n]}</button>`).join('')}</div>
+ ${kind==='post'?`<label>كيف أنجز الخدمة اليوم؟ <small style="font-weight:500">(يختارها المتطوع بعد ملاحظته، لا تقديرًا)</small></label><div class="row">${['المتطوع سواها معه خطوة بخطوة','سواها بنفسه وساعده المتطوع في بعضها','سواها بنفسه وهو يشوف البطاقة','سواها بنفسه بدون البطاقة'].map((l,n)=>`<button aria-pressed="false" data-q="how:${n}">${l}</button>`).join('')}</div>`:''}`}
+V.pre=()=>{foot(`<button class="pri" data-act="savepre">ابدأ الشرح</button>`);return `<h2>قبل نبدأ: ثلاث أسئلة سريعة</h2><p class="lead">عشان نعرف وش يفيدك، ونقيس فايدتك بعدين. ما فيه إجابة غلط تحرجك.</p>${prePost('pre')}`};
+
+V.guide=()=>{const s=byId(S.svc);if(!s)return V.pick();const p=S.profile,n=s.steps.length,i=Math.min(S.i,n-1);
+ const simple=p.skill<=2||p.read!=='good';const txt=simple?s.steps[i][1]:s.steps[i][0];const ai=S.ai[s.id+':'+i];
+ const last=i===n-1;
+ foot(`<button class="ghost" data-act="prev" ${i===0?'disabled':''}>السابق</button><button class="ghost" data-act="say">اقرأ لي</button><button class="pri" data-act="${last?(S.fromQR?'qrdone':'next'):'next'}">${last?'خلصت':'التالي'}</button>`);
+ if(p.pref!=='text'&&S.autoSay!==i){S.autoSay=i;setTimeout(()=>{},0)}
+ return `<p class="lead">${esc(s.title)} · الخطوة ${i+1} من ${n}</p><div class="prog"><i style="width:${(i+1)/n*100}%"></i></div>
+ <div class="step" style="margin-top:14px"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="num">${i+1}</span><div class="txt" id="steptxt">${esc(txt)}</div></div>
+ ${simple?`<details class="more"><summary>اعرض الصيغة الكاملة</summary><div class="hint">${esc(s.steps[i][0])}</div></details>`:''}
+ ${ai?`<div class="ai" aria-live="polite">${esc(ai.t)}<small>${EXP?'صيغة مبسطة':ai.ai?'صاغها الذكاء الاصطناعي (Claude) من الخطوة المكتوبة أعلاه، والمتطوع الحاضر يتأكد منها.':'صيغة مبسطة مكتوبة مسبقًا (الذكاء الاصطناعي غير متصل في هذه النسخة).'}</small></div>`:''}</div>
+ ${last?`<div class="note w" style="margin-top:12px">${esc(s.warn)}</div>`:''}
+ <div class="row" style="margin-top:14px"><button class="ghost" data-act="simplify">ما فهمت، بسّطها</button><button class="ghost" data-act="help">أحتاج متطوع</button></div>
+ <details class="more" ${p.skill>=3?'open':''} style="margin-top:10px"><summary>عندي سؤال عن هذي الخطوة</summary><label for="askq">اكتب أو قل سؤالك</label><div class="row"><input id="askq" placeholder="مثال: وين ألقى الزر؟">${canListen()?'<button class="ghost mic" data-act="mic2" style="flex:0 0 120px">تكلم</button>':''}<button class="ghost" data-act="ask" style="flex:0 0 120px">اسأل</button></div>
+ <div id="askout" style="margin-top:10px" aria-live="polite"></div></details>
+ ${S.help?'<div class="note ok" style="margin-top:12px" role="status">وصل طلبك لشاشة المتطوع على هذا الجهاز (محاكاة: لا يُرسل لجهاز آخر). كمّل وهو جاي.</div>':''}
+ <p class="lead" style="margin-top:16px;font-size:17px">المصدر: <a class="srclink" href="${s.src[1]}" target="_blank" rel="noopener">${esc(s.src[0])}</a> · ${CHECKED[s.id]?`<span class="tag ok">تحقق منها متطوع على التطبيق: ${esc(CHECKED[s.id])}</span>`:'<span class="tag w">مسودة: لم يتحقق منها متطوع على التطبيق بعد</span>'}</p>`};
+
+V.post=()=>{foot(`<button class="pri" data-act="savepost">اطلع بطاقتي</button>`);return `<h2>بعد الشرح: نفس الأسئلة</h2><p class="lead">نقارن إجاباتك قبل وبعد، عشان نعرف هل رفيق فادك.</p>${prePost('post')}`};
+
+function scoreOf(a){return Math.round(((a.conf??0)/3*40)+((a.first?1:0)*30)+((a.safe?1:0)*30))}
+/* المستوى 0–3 يطابق LEVELS حرفيًا، ويُعرض «x من 4» = المستوى+1 */
+function levelOf(a){return a.how??0}
+const need=k=>k==='post'?['conf','first','safe','how']:['conf','first','safe'];
+const complete=k=>need(k).every(q=>S.ans&&q in S.ans);
+function askAll(){const n=$('#foot .pri');if(n){n.textContent='جاوب على كل الأسئلة أولًا';setTimeout(()=>{if(n.isConnected)n.textContent=S.view==='pre'?'ابدأ الشرح':'اطلع بطاقتي'},2200)}}
+
+V.card=()=>{const s=byId(S.svc),p=S.profile,x=S.last;foot(`<button class="ghost" data-act="dl">احفظ البطاقة</button><button class="ghost" data-act="saycard">اقرأ البطاقة</button><button class="pri" data-act="finish">إنهاء</button>`);
+ const simple=p.skill<=2||p.read!=='good';
+ setTimeout(drawQR,30);
+ return `<h2>بطاقة خطوتي جاهزة</h2>
+ ${x?`<div class="kpis"><div class="kpi"><b>${x.pre}%</b><span>الفهم قبل</span></div><div class="kpi"><b>${x.post}%</b><span>الفهم بعد</span></div><div class="kpi"><b>${x.level+1} من 4</b><span>${LEVELS[x.level]}</span></div></div>`:''}
+ <div class="cardout" id="cardout" style="margin-top:14px">
+  <div class="row" style="align-items:center;flex-wrap:nowrap"><div style="flex:1"><b style="font-size:24px">${esc(s.title)}</b><div style="font-size:17px">بطاقة خطوتي · رفيق AI · ${p.device==='iphone'?'آيفون':'أندرويد'}</div></div><div class="qr" id="qr" title="رمز يفتح الإرشاد الصوتي"></div></div>
+  ${simple?`<ol class="simple">${s.steps.map((st,k)=>`<li><span class="n">${k+1}</span><span>${esc(st[1])}</span><span class="box" aria-hidden="true"></span></li>`).join('')}</ol><div style="font-size:17px">علّم ✓ في المربع بعد كل خطوة.</div>`:`<ol>${s.steps.map(st=>`<li>${esc(st[0])}</li>`).join('')}</ol>`}
+  <div style="font-weight:800;color:#8a1c12">${esc(s.warn)}</div>
+  <div style="font-size:17px">امسح الرمز ليفتح لك الشرح بالصوت. الحالة: <b id="cstat">${x&&x.review==='ok'?'اعتمدها المتطوع':'بانتظار مراجعة المتطوع'}</b></div>
+ </div>
+ <p class="lead" style="font-size:15px;margin-top:8px">رمز QR تجريبي: يفتح نفس الإرشاد في هذا النموذج. لا يحتوي أي بيانات شخصية.</p>`};
+
+function drawQR(){const el=$('#qr');if(!el||!window.QRCode)return;el.innerHTML='';const base=store.get('baseurl','')||(C?'https://claude.ai/artifact/3ZDz4ibig8n1p33B46f1aq':location.href.split('#')[0]);
+ try{new QRCode(el,{text:base+'#s-'+S.svc,width:132,height:132,correctLevel:QRCode.CorrectLevel.M})}catch(e){}}
+
+V.volunteer=()=>{foot('');const a=sessions();const reqs=store.get('requests',[]).filter(x=>!x.helped);const pend=a.filter(x=>!x.review);
+ return `<h2>وضع المتطوع</h2><p class="lead">طلبات المساعدة، ومراجعة بطاقات خطوتي قبل اعتمادها. المتطوع هو صاحب القرار، والذكاء الاصطناعي يساعده.</p>
+ <div class="note w"><b>ميثاق المتطوع:</b> لا أطلب ولا أرى كلمة مرور أو رمز تحقق. المستفيد يلمس جواله بنفسه. لا أصوّر الشاشات. لا أنجز معاملة من جهازي.</div>
+ <h3>طلبات المساعدة (${reqs.length})</h3>
+ ${reqs.length?reqs.map(x=>`<div class="row" style="align-items:center;margin:6px 0"><span>${esc(byId(x.svc)?.title||'')} · الخطوة ${esc(x.step||'')} · طلب ${esc(x.code)}</span><button class="ghost" data-helped="${esc(x.code)}" style="flex:0 0 150px">تمت المساعدة</button></div>`).join(''):'<p class="lead">لا توجد طلبات الآن.</p>'}
+ <h3>بطاقات بانتظار المراجعة (${pend.length})</h3>
+ ${pend.length?pend.map(x=>`<div class="step" style="margin:10px 0;padding:16px"><b>${esc(byId(x.svc)?.title||'')} · جلسة ${esc(x.code)}</b>
+   <label><input type="checkbox" style="width:24px;min-height:24px" data-chk="${esc(x.code)}"> جرّبت الخطوات على التطبيق الفعلي وطابقت</label>
+   <label><input type="checkbox" style="width:24px;min-height:24px" data-chk="${esc(x.code)}"> الصياغة مناسبة لقدرات المستفيد</label>
+   <label><input type="checkbox" style="width:24px;min-height:24px" data-chk="${esc(x.code)}"> لا تحتوي أي بيانات شخصية</label>
+   <div class="row" style="margin-top:8px"><button class="pri" data-approve="${esc(x.code)}">اعتماد البطاقة</button><button class="ghost" data-flag="${esc(x.code)}">فيها خطأ</button></div></div>`).join(''):'<p class="lead">لا توجد بطاقات معلقة.</p>'}
+ <h3>وضع تجربة المقارنة (للميسّر)</h3><p class="lead">أ: نفس رفيق بالبطاقة والصوت والصيغ المكتوبة، <b>دون</b> ذكاء اصطناعي. ب: نفس رفيق <b>مع</b> الذكاء الاصطناعي. الفرق الوحيد بينهما هو الذكاء الاصطناعي. الوضع الحالي: <b id="expnow">${EXP==='A'?'أ (دون ذكاء اصطناعي)':EXP==='B'?'ب (مع الذكاء الاصطناعي)':'عادي'}</b></p>
+ ${EXP==='B'&&!AI?'<div class="note w" role="alert">الذكاء الاصطناعي غير متصل الآن: جلسة «ب» هنا <b>لا تصلح للمقارنة</b>. افتح النموذج من رابطه داخل Claude.</div>':''}
+ <div class="row"><button class="ghost" aria-pressed="${EXP===''}" data-exp="">عادي</button><button class="ghost" aria-pressed="${EXP==='A'}" data-exp="A">أ: دون ذكاء اصطناعي</button><button class="ghost" aria-pressed="${EXP==='B'}" data-exp="B">ب: مع الذكاء الاصطناعي</button></div>
+ <h3>مساعد المتطوع</h3><p class="lead">اسأل كيف تشرح خطوة صعبة، أو كيف تتصرف في موقف.</p>
+ <label for="vq" class="hide">سؤال المتطوع</label><textarea id="vq" aria-label="سؤال المتطوع" rows="3" placeholder="مثال: كيف أشرح لكبير سن ما يقرأ طريقة اختيار الرقم في نفاذ؟"></textarea>
+ <div style="margin-top:8px"><button class="pri" data-act="vask">اسأل المساعد</button></div><div id="vout" style="margin-top:10px" aria-live="polite"></div>
+ <h3>رابط النموذج لرمز QR</h3><p class="lead" style="font-size:15px">ضع هنا رابط النموذج المنشور حتى يفتحه رمز QR من جوال المستفيد.</p>
+ <p class="lead" style="font-size:15px">تنبيه: رابط Claude المنشور خاص بك افتراضيًا، ولن يفتح على جوال آخر إلا بعد مشاركته.</p><input id="baseurl" aria-label="رابط النموذج المنشور" value="${esc(store.get('baseurl',''))}" placeholder="https://..."><div style="margin-top:8px"><button class="ghost" data-act="savebase">حفظ الرابط</button></div>`};
+
+function synth(){let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const out=[];for(let k=0;k<24;k++){const svc=SERVICES[Math.floor(rnd()*SERVICES.length)].id,pre=Math.round(20+rnd()*40),post=Math.min(100,pre+Math.round(15+rnd()*40)),level=Math.min(3,Math.floor(rnd()*2.2+(post>70?1.4:0.4)));out.push({code:'T'+(k+1),svc,pre,post,level,help:rnd()<.35,helped:true,review:rnd()<.12?'flag':'ok',mins:20+Math.round(rnd()*25),synthetic:true})}return out}
+V.dashboard=()=>{foot('');const real=sessions();const useS=S.synth;const a=useS?synth():real;
+ const n=a.length,avg=k=>n?Math.round(a.reduce((t,x)=>t+(x[k]||0),0)/n):0;
+ const indep=n?Math.round(a.filter(x=>x.level>=2).length/n*100):0;
+ const rev=a.filter(x=>x.review),ok=rev.filter(x=>x.review==='ok').length;
+ const acc=rev.length?Math.round(ok/rev.length*100):0;
+ const hrs=(a.reduce((t,x)=>t+(x.mins||25),0)/60).toFixed(1);
+ const bars=SERVICES.map(s=>{const c=a.filter(x=>x.svc===s.id).length;return `<div class="bar"><span>${esc(s.title.split(' ').slice(0,3).join(' '))}</span><span class="tr"><i style="width:${n?c/n*100:0}%"></i></span><span class="v">${c}</span></div>`}).join('');
+ const lv=LEVELS.map((l,k)=>{const c=a.filter(x=>x.level===k).length;return `<div class="bar"><span>${l}</span><span class="tr"><i style="width:${n?c/n*100:0}%;background:var(--sand)"></i></span><span class="v">${c}</span></div>`}).join('');
+ return `<h2>${useS?'بيانات اصطناعية للعرض: ':''}${n?`متوسط الفهم قبل ${avg('pre')}% وبعد ${avg('post')}%`:'لوحة المؤشرات'}</h2>
+ <div class="note ${useS?'w':''}">${useS?'<b>بيانات اصطناعية للعرض فقط</b>، وليست نتائج ميدانية.':'تعرض الجلسات المسجلة على هذا الجهاز فقط.'}</div>
+ <div class="row" style="margin:12px 0"><button class="ghost" data-act="synth">${useS?'اعرض جلسات هذا الجهاز':'اعرض بيانات اصطناعية'}</button><button class="ghost" data-act="clear">مسح جلسات الجهاز</button></div>
+ <div class="kpis"><div class="kpi"><b>${n}</b><span>جلسات</span></div><div class="kpi"><b>${indep}%</b><span>أنجزوا بالبطاقة أو باستقلال</span></div><div class="kpi"><b>${acc}%</b><span>دقة الإرشاد (بطاقات اعتمدها المتطوع)</span></div><div class="kpi"><b>${hrs}</b><span>ساعات تطوع تقديرية (25 دقيقة افتراضًا لكل جلسة)</span></div><div class="kpi"><b>${a.filter(x=>x.help).length}</b><span>طلبات مساعدة</span></div></div>
+ <h3>مستوى الاستقلالية الرقمية</h3>${lv}<h3>الخدمات المطلوبة</h3>${bars}`};
+
+V.about=()=>{foot('');return `<h2>عن هذا النموذج الأولي</h2>
+<p><b>رفيق AI | Rafiq AI</b>: مبادرة تطوعية ذكية لتمكين كبار السن بمحافظة العلا من استخدام الخدمات الرقمية بأمان واستقلالية، من خلال العمل التطوعي والذكاء الاصطناعي والتدريب التفاعلي الآمن. مقدمة في هاكاثون عطاء التطوعي 2026 (مسار الأفراد).</p>
+<h3>المكونات الأربعة</h3><ol><li><b>مجلس رفيق التطوعي:</b> جلسة أسبوعية يرافق فيها متطوع كبير السن (التجربة: 6 أسابيع).</li><li><b>مساعد رفيق الذكي:</b> فهم الطلب، وتبسيط الخطوة، والإجابة من الخطوات المعتمدة فقط (هذا النموذج، داخل Claude).</li><li><b>بطاقة خطوتي:</b> بطاقة من المكتبة المعتمدة تُخصَّص بقواعد ثابتة حسب قدرات المستفيد، ويعتمدها المتطوع. لا يولدها الذكاء الاصطناعي في هذا النموذج.</li><li><b>جوال التدريب التفاعلي:</b> تطبيقات وهمية للتدرب بلا حساب حقيقي (ملف منفصل: training-phone.html).</li></ol>
+<h3>المجالات التدريبية الثلاثة</h3><ol><li>الهوية الرقمية ونفاذ بأمان.</li><li>حجز المواعيد الصحية.</li><li>التوعية بالاحتيال الرقمي والروابط المشبوهة.</li></ol>
+<div class="note"><b>حدود صريحة:</b> الإرشادات مسودة مبنية على مصادر رسمية عامة، ويتحقق منها المتطوع على التطبيق الفعلي. لا يوجد أي ربط بالمنصات الحكومية. الذكاء الاصطناعي لا يضيف معلومات خارج المكتبة المعتمدة، وإذا ما عنده معلومة مؤكدة يحيل للمتطوع.</div>
+<h3>حماية البيانات</h3><ul><li>لا يُطلب اسم أو هوية أو رقم جوال.</li><li>أي أرقام تشبه الهوية أو الجوال أو الرموز تُحذف آليًا قبل إرسال النص للذكاء الاصطناعي.</li><li>كل البيانات تبقى في هذا الجهاز (التخزين المحلي للمتصفح)، ولا تُرسل لأي خادم. زر «إنهاء» في البطاقة يمسح ملف القدرات.</li><li>لا يحمّل النموذج أي خطوط أو مكتبات من الإنترنت. الاتصال الخارجي الوحيد هو طلب الذكاء الاصطناعي داخل Claude بعد حذف الأرقام.</li></ul>`};
+
+function render(){const v=V[S.view]||V.home;try{app.innerHTML=v()}catch(e){foot('');app.innerHTML='<h2>صار خطأ بسيط</h2><p class="lead">ارجع للبداية، أو اطلب المتطوع.</p><button class="pri" data-go="home">ارجع للبداية</button>'}if(S.view==='guide'&&S.profile.pref!=='text'&&S.spoke!==S.svc+S.i){/* يُقرأ عند الضغط فقط لاحترام المتصفح */}}
+
+/* ============ الأحداث ============ */
+app.addEventListener('click',onClick);$('#foot').addEventListener('click',onClick);
+async function onClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)return go(d.go);
+ if('exp' in d){setExp(d.exp);document.querySelector('header p').textContent='رفيقك نحو الاستقلال الرقمي · نموذج أولي تجريبي v1.3.3'+(EXP?' · تجربة '+(EXP==='A'?'أ':'ب'):'');return render()}
+ if(d.prof){const[k,v]=d.prof.split(':');S.profile[k]=k==='skill'?+v:v;store.set('profile',S.profile);applyScale();return render()}
+ if(d.svc){S.svc=d.svc;S.i=0;S.help=false;S.fromQR=false;return go('pre')}
+ if(d.q){const[k,v]=d.q.split(':');b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');S.ans[k]=k==='conf'||k==='how'?+v:+v===1;return}
+ if(d.helped){const a=store.get('requests',[]);a.forEach(x=>{if(x.code===d.helped)x.helped=true});store.set('requests',a);return render()}
+ if(d.approve||d.flag){const code=d.approve||d.flag;if(d.approve){const c=[...document.querySelectorAll(`[data-chk="${code}"]`)];if(c.some(x=>!x.checked)){b.textContent='أكمل قائمة الفحص أولًا';return}}
+   const a=sessions();a.forEach(x=>{if(x.code===code)x.review=d.approve?'ok':'flag'});store.set('sessions',a);return render()}
+ const act=d.act;
+ if(act==='listenhome')return speak('أهلًا بك في رفيق. نساعدك تنجز خدمتك بنفسك، خطوة بخطوة، ومعك متطوع من الحي. رفيق ما يطلب منك كلمة مرور ولا رمز تحقق.');
+ if(act==='mic')return listen(b,$('#need'));
+ if(act==='mic2')return listen(b,$('#askq'));
+ if(act==='match'){const raw=$('#need').value.trim().slice(0,MAXQ);const out=$('#matchout');if(!raw)return;const{t,had}=scrub(raw);const sv=sens(t);
+   let id=null;out.innerHTML=(had?'<div class="note w">حذفنا أرقامًا من كلامك لحمايتك. لا تكتب أرقام الهوية أو الرموز.</div>':'')+(sv?'<div class="note w">ما أرسلنا كلامك للذكاء الاصطناعي لأن فيه اسمًا أو معلومة صحية، وحددنا الخدمة بمطابقة الكلمات على الجهاز.</div>':'');
+   if(aiOn()&&!sv){out.insertAdjacentHTML('beforeend','<p class="lead">رفيق يفكر…</p>');const r=await askAI(PROMPTS.classify(t));const m=r&&r.match(/\d/);if(m&&+m[0]>0&&+m[0]<=SERVICES.length)id=SERVICES[+m[0]-1].id;out.querySelector('.lead')?.remove()}
+   if(!id){const tn=arNorm(t);const hit=SERVICES.map(s=>[s,s.kw.filter(k=>tn.includes(arNorm(k))).length]).sort((a,b)=>b[1]-a[1])[0];if(hit[1]>0)id=hit[0].id}
+   if(!id){out.insertAdjacentHTML('beforeend','<div class="note">ما قدرنا نحدد الخدمة. اختر من الأزرار، أو اطلب المتطوع.</div>');return}
+   const s=byId(id);out.insertAdjacentHTML('beforeend',`<div class="note ok">فهمنا إنك تحتاج: <b>${esc(s.title)}</b> ${EXP?'':aiOn()&&!sv?'(فهمها الذكاء الاصطناعي)':'(بمطابقة الكلمات)'}</div><button class="pri" data-svc="${s.id}" style="margin-top:8px">نعم، ابدأ</button>`);return}
+ if(act==='savepre'){if(!complete('pre'))return askAll();S.pre=scoreOf(S.ans);S.preAns=S.ans;S.i=0;go('guide');if(S.profile.pref!=='text'){const s=byId(S.svc);speak(s.steps[0][S.profile.skill<=2||S.profile.read!=='good'?1:0])}return}
+ if(act==='prev'){S.i=Math.max(0,S.i-1);return render()}
+ if(act==='next'){const s=byId(S.svc);if(S.i<s.steps.length-1){S.i++;render();if(S.profile.pref!=='text')speak(s.steps[S.i][S.profile.skill<=2||S.profile.read!=='good'?1:0]);return}return go('post')}
+ if(act==='qrdone'){S.fromQR=false;return go('home')}
+ if(act==='finish'){S.profile={read:'some',vision:'normal',pref:'both',skill:2,device:'android',rate:'slow'};store.set('profile',S.profile);applyScale();S.svc=null;S.last=null;return go('home')}
+ if(act==='say'){const s=byId(S.svc);return speak($('#steptxt').textContent+(S.i===s.steps.length-1?'. '+s.warn:''))}
+ if(act==='help'){if(!S.help){const r=store.get('requests',[]);r.push({code:'H'+String(Date.now()).slice(-5),svc:S.svc,step:S.i+1,at:new Date().toLocaleString('ar-SA'),helped:false});store.set('requests',r)}S.help=true;return render()}
+ if(act==='simplify'){const s=byId(S.svc),key=S.svc+':'+S.i;b.textContent='جاري التبسيط…';
+   let r=aiOn()?await askAI(PROMPTS.simplify(s.steps[S.i][0],profileText())):null;
+   S.ai[key]=r?{t:r,ai:true}:{t:'بكلام أبسط: '+s.steps[S.i][1]+' وإذا تعسّرت، المتطوع جنبك.',ai:false};render();return speak(S.ai[key].t)}
+ if(act==='ask'){const s=byId(S.svc),q=$('#askq').value.trim().slice(0,MAXQ),out=$('#askout');if(!q)return;const{t,had}=scrub(q);
+   if(sens(t)){out.innerHTML='<div class="note w" role="alert">'+SENS_MSG+'</div>';return}
+   if(SECRET.test(t)){out.innerHTML='';const d=document.createElement('div');d.className='ai';d.textContent=SECRET_REPLY;const sm=document.createElement('small');sm.textContent='رد ثابت من المكتبة المعتمدة (لا يُرسل للذكاء الاصطناعي).';d.appendChild(sm);out.appendChild(d);return}
+   if(!aiOn()){out.innerHTML=`<div class="note">${had?'حذفنا أرقامًا من سؤالك لحمايتك. ':''}${EXP?'اسأل المتطوع اللي معك.':'الإجابة الذكية تعمل داخل Claude. الآن: اسأل المتطوع.'}</div>`;return}
+   out.innerHTML='<p class="lead">رفيق يفكر…</p>';
+   const r=await askAI(PROMPTS.ask(s,S.i,t));
+   out.innerHTML='';const div=document.createElement('div');div.className='ai';div.textContent=r||'ما عندي معلومة مؤكدة عن هذا، اسأل المتطوع اللي معك.';const sm=document.createElement('small');sm.textContent='إجابة من الذكاء الاصطناعي مقيدة بالخطوات المعتمدة. المتطوع يتأكد منها.';div.appendChild(sm);if(had)out.insertAdjacentHTML('beforeend','<div class="note w">حذفنا أرقامًا من سؤالك لحمايتك.</div>');out.appendChild(div);return}
+ if(act==='savepost'){if(!complete('post'))return askAll();const post=scoreOf(S.ans),level=levelOf(S.ans);const code='J'+String(Date.now()).slice(-5);S.last={code,svc:S.svc,pre:S.pre??0,post,level,help:S.help,helped:!S.help,review:null,mins:25,at:new Date().toLocaleString('ar-SA'),exp:EXP,aiUsed:AI_OK};saveSession(S.last);return go('card')}
+ if(act==='saycard'){const s=byId(S.svc);return speak(s.title+'. '+s.steps.map((x,k)=>'الخطوة '+(k+1)+'. '+x[1]).join(' ')+' '+s.warn)}
+ if(act==='dl'){const html='<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>بطاقة خطوتي</title><body style="font-family:Tahoma,sans-serif;max-width:640px;margin:24px auto;padding:0 16px">'+$('#cardout').outerHTML+'</body></html>';
+   if(DL){DL.save({filename:'khutwati-card.html',data:html}).catch(()=>{b.textContent='لم يُحفظ'});return}
+   const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='khutwati-card.html';a.click();return}
+ if(act==='vask'){const q=$('#vq').value.trim().slice(0,MAXQ),out=$('#vout');if(!q)return;const{t,had}=scrub(q);
+   if(sens(t)){out.innerHTML='<div class="note w" role="alert">ما أُرسل السؤال للذكاء الاصطناعي لأن فيه اسمًا أو معلومة صحية. اكتب الموقف دون أسماء أو أمراض.</div>';return}
+   if(!aiOn()){out.innerHTML='<div class="note">مساعد المتطوع يعمل داخل Claude. خارج Claude أو في الوضع أ: راجع دليل المتطوع.</div>';return}
+   out.innerHTML='<p class="lead">جاري التفكير…</p>';
+   const r=await askAI(PROMPTS.vask(t));
+   out.innerHTML='';const div=document.createElement('div');div.className='ai';div.style.whiteSpace='pre-wrap';div.textContent=(had?'(حُذفت أرقام من السؤال) ':'')+(r||'تعذر الحصول على إجابة الآن.');out.appendChild(div);return}
+ if(act==='savebase'){store.set('baseurl',$('#baseurl').value.trim());b.textContent='تم الحفظ';return}
+ if(act==='synth'){S.synth=!S.synth;return render()}
+ if(act==='clear'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغط مرة ثانية لتأكيد المسح';return}store.set('sessions',[]);store.set('requests',[]);return render()}
+}
+route();
+}
+</script>
+</body>
+</html>

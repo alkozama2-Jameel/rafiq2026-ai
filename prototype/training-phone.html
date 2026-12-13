@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جوال التدريب</title>
+<meta name="claude:search" content="جوال تدريبي آمن لاختبارات قابلية الاستخدام مع كبار السن. يؤدي المشارك مهمتين على تطبيقات وهمية (حجز موعد صحي، والدخول بخدمة دخول موحد بمطابقة الرقم)، وتسجل الصفحة الزمن والضغطات الخاطئة وطلبات المساعدة. يشبه محاكي هاتف أو نموذج اختبار نقر.">
+<style>
+/* VOICE: calm, clinical test instrument; nothing that looks like a real government brand
+   IDEA: a plain practice phone handed across a majlis table, with a facilitator strip on top
+   PICTURE: the phone screen itself, large, centred
+   COLOUR and TYPE: white phone, ink #1d2321, one sand accent #c9792b for the facilitator strip; Tajawal
+   LAYOUT: phone frame up to 430px on desktop, full width on phones */
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#151816);--ph:light-dark(#ffffff,#1f2422);--ink:light-dark(#1d2321,#eef1ee);--mut:light-dark(#5d6762,#a9b3ae);--line:light-dark(#d9dcd8,#39413d);--acc:#c9792b;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--tile:light-dark(#f3f5f3,#2a302d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Tajawal,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--ph);box-shadow:0 0 0 1px var(--line)}
+.fac{background:var(--acc);color:#fff;display:flex;gap:6px;align-items:center;padding:6px 10px;font-size:14px;flex-wrap:wrap}
+.fac b{font-weight:700}.fac button{min-height:36px;font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid #fff8;background:#0002;color:#fff}
+.fac .sp{flex:1}
+.demo{font-size:13px;text-align:center;padding:4px;background:var(--tile);color:var(--mut)}
+main{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:28px;line-height:1.2;margin:4px 0}h2{font-size:24px;line-height:1.25;margin:4px 0}
+p{margin:0}.mut{color:var(--mut);font-size:16px}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:60px;width:100%;border-radius:14px;border:2px solid var(--line);background:var(--tile);font-size:21px;font-weight:700;padding:10px 14px;text-align:start;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--ph);border-color:var(--ink);text-align:center}
+.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.3;text-align:center}
+.icon i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:26px;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles .btn{min-height:84px;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.bar .back{min-height:48px;width:auto;font-size:17px;padding:6px 14px}
+.homebtn{margin-top:auto;align-self:center;width:72px;height:72px;border-radius:50%;border:3px solid var(--line);background:var(--tile);font-size:14px;font-weight:700;cursor:pointer}
+.code{font-size:54px;font-weight:800;text-align:center;letter-spacing:4px;border:3px dashed var(--line);border-radius:16px;padding:10px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.keys .btn{text-align:center;min-height:58px}
+.field{font-size:30px;text-align:center;border:2px solid var(--line);border-radius:12px;padding:8px;min-height:60px;letter-spacing:6px}
+.res td{padding:6px 4px;border-bottom:1px solid var(--line);font-size:16px}.res td:first-child{color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+.all{overflow-x:auto}.all table{font-size:13px;white-space:nowrap}.all td,.all th{padding:4px 6px;border-bottom:1px solid var(--line)}
+label{font-size:16px;font-weight:700;display:block;margin-bottom:4px}
+select,input[type=text]{width:100%;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--ph);padding:6px 10px;font-size:17px}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--tile);font-weight:700;font-size:16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--ph);border-color:var(--ink)}
+.toast{background:var(--tile);border-inline-start:5px solid var(--ok);padding:10px;border-radius:10px;font-weight:700}
+.note{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fac" id="fac" hidden><b id="fCode"></b><span id="fTimer">0:00</span><span>مساعدة: <b id="fHelp">0</b></span><span class="sp"></span><button id="bHelp" type="button">+ مساعدة</button><button id="bStop" type="button">إنهاء</button></div>
+  <div class="demo">نسخة تدريبية وهمية للاختبار فقط · ليست تطبيقًا حكوميًا · لا تكتب أي بيانات حقيقية</div>
+  <main id="app"><p>جاري التحميل…</p></main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LIMIT=300; // ثوانٍ
+const TASKS={
+ T1:{name:'حجز موعد في تطبيق المواعيد الصحية',steps:7,brief:'احجز موعدًا لنفسك في المركز الصحي، أي يوم وأي وقت.'},
+ T2:{name:'الدخول إلى تطبيق الخدمات العامة بالدخول الموحد',steps:6,brief:'ادخل إلى تطبيق الخدمات العامة باستخدام الدخول الموحد. الرقم التجريبي للدخول: 1234'},
+ T3:{name:'التعامل مع الرسائل المشبوهة',steps:5,brief:'افتح تطبيق الرسائل. وصلتك رسائل جديدة، بعضها قد يكون احتيالًا. تصرّف معها بأمان.'}
+};
+/* رسائل وهمية بالكامل لمهمة م3: لا روابط حقيقية ولا أرقام حقيقية */
+const MSGS=[{k:'a',from:'البنك',bad:true,txt:'عميلنا العزيز، تم إيقاف حسابك. حدّث بياناتك خلال 24 ساعة عبر الرابط:',link:'bank-update.example'},{k:'b',from:'المركز الصحي',bad:false,txt:'تذكير: موعدك يوم الأحد الساعة 10:30. لا تحتاج أي إجراء.'},{k:'c',from:'رقم غير معروف',bad:true,txt:'مبروك! ربحت جائزة قيمتها 5000 ريال. أرسل لنا رمز التحقق اللي وصلك الحين عشان نحوّلها لك.'}];
+let K=null; // جلسة جارية
+let tick=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem('rafiq.trainer.results')||'[]')}catch(e){return []}};
+const save=a=>{try{localStorage.setItem('rafiq.trainer.results',JSON.stringify(a))}catch(e){}};
+let setup={code:'',cond:'A',task:'T1',order:'1'};
+try{Object.assign(setup,JSON.parse(localStorage.getItem('rafiq.trainer.setup')||'{}'))}catch(e){}
+
+function secs(){return K?Math.round((Date.now()-K.t0)/1000):0}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function hit(ok,label){if(!K||K.done)return;K.taps++;if(ok){K.reached=Math.max(K.reached,ok)}else{K.err++;K.errs.push(label)}}
+
+/* ===== شاشات المهام ===== */
+const ICONS=[['health','المواعيد الصحية','#2f7d6d','✚'],['gov','الخدمات العامة','#3d5a99','▤'],['sso','الدخول الموحد','#5b4b8a','◉'],['msg','الرسائل','#4a8f3c','✉'],['bank','البنك','#7a5c2e','﷼'],['cam','الكاميرا','#555','◎'],['wx','الطقس','#2b7bb9','☀'],['set','الإعدادات','#666','⚙'],['call','الهاتف','#2e8b57','✆']];
+function home(){return `<h2>الشاشة الرئيسية</h2><div class="grid">${ICONS.map(i=>`<button class="icon" data-go="app:${i[0]}"><i style="background:${i[2]}">${i[3]}</i>${i[1]}</button>`).join('')}</div>`}
+function top(t){return `<div class="bar"><button class="btn back" data-go="back">رجوع</button><h2>${t}</h2></div>`}
+const S={
+ home:()=>home(),
+ 'app:health':()=>K.st.healthIn?S.hHome():`${top('المواعيد الصحية')}<p class="mut">مرحبًا بك</p><button class="btn" data-go="x:new">إنشاء حساب جديد</button><button class="btn pri" data-go="hLogin">تسجيل الدخول</button>`,
+ hLogin:()=>`${top('تسجيل الدخول')}<button class="btn" data-go="x:pwd">اسم المستخدم وكلمة المرور</button><button class="btn" data-go="hSSO">الدخول الموحد</button>`,
+ hSSO:()=>{K.st.healthIn=true;return `${top('تم الدخول')}<div class="toast">تم الدخول بنجاح (محاكاة)</div><button class="btn pri" data-go="hHome">متابعة</button>`},
+ hHome:()=>`${top('الرئيسية')}<div class="tiles"><button class="btn" data-go="x:rx">الوصفات</button><button class="btn" data-go="hAppt">المواعيد</button><button class="btn" data-go="x:rep">التقارير</button><button class="btn" data-go="x:vac">اللقاحات</button><button class="btn" data-go="x:file">ملفي</button><button class="btn" data-go="x:ask">استشارة</button></div>`,
+ hAppt:()=>`${top('المواعيد')}<button class="btn" data-go="x:list">مواعيدي القادمة</button><button class="btn pri" data-go="hWho">حجز موعد</button>`,
+ hWho:()=>`${top('حجز موعد: لمن؟')}<button class="btn" data-go="hCenter">لنفسي</button><button class="btn" data-go="x:fam">لأحد أفراد الأسرة</button>`,
+ hCenter:()=>`${top('اختر المركز')}${['المركز الصحي الأول','المركز الصحي الثاني','المركز الصحي الثالث'].map(c=>`<button class="btn" data-go="hDay">${c}</button>`).join('')}`,
+ hDay:()=>`${top('اختر اليوم والوقت')}<p class="mut">اليوم</p><div class="seg">${['الأحد','الاثنين','الثلاثاء'].map(d=>`<button data-pick="day" aria-pressed="${K.st.day===d}">${d}</button>`).join('')}</div><p class="mut">الوقت</p><div class="seg">${['8:00','10:30','1:00'].map(d=>`<button data-pick="time" aria-pressed="${K.st.time===d}">${d}</button>`).join('')}</div><button class="btn pri" data-go="hReview">التالي</button>`,
+ hReview:()=>`${top('راجع الموعد')}<table class="res"><tr><td>المركز</td><td>المركز الصحي</td></tr><tr><td>اليوم</td><td>${esc(K.st.day)}</td></tr><tr><td>الوقت</td><td>${esc(K.st.time)}</td></tr></table><button class="btn" data-go="x:cancel">إلغاء</button><button class="btn pri" data-go="hDone">تأكيد</button>`,
+ hDone:()=>{finish(true);return ''},
+ 'app:gov':()=>K.st.govIn?(finish(true),''):(K.st.waiting?`${top('الخدمات العامة')}<p>بانتظار قبول الطلب في تطبيق الدخول الموحد…</p><div class="code">${K.st.num}</div><p class="mut">افتح تطبيق الدخول الموحد واختر هذا الرقم</p><button class="homebtn" data-go="home">الرئيسية</button>`:`${top('الخدمات العامة')}<p class="mut">مرحبًا بك</p><button class="btn" data-go="x:reg">تسجيل جديد</button><button class="btn pri" data-go="gLogin">تسجيل الدخول</button>`),
+ gLogin:()=>`${top('تسجيل الدخول')}<button class="btn" data-go="x:pwd">اسم المستخدم وكلمة المرور</button><button class="btn" data-go="gID">الدخول الموحد</button>`,
+ gID:()=>`${top('الدخول الموحد')}<label>اكتب الرقم التجريبي</label><div class="field" id="fld">${esc(K.st.id)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'مسح',0,'دخول'].map(k=>`<button class="btn" data-key="${k}">${k}</button>`).join('')}</div>`,
+ gWait:()=>{K.st.waiting=true;return `${top('الخدمات العامة')}<p>أرسلنا طلب دخول. افتح تطبيق الدخول الموحد واختر هذا الرقم:</p><div class="code">${K.st.num}</div><button class="homebtn" data-go="home">الرئيسية</button>`},
+ 'app:sso':()=>K.st.waiting&&!K.st.govIn?`${top('الدخول الموحد')}<p>طلب دخول جديد إلى «الخدمات العامة». اختر الرقم الظاهر في التطبيق الأول:</p><div class="tiles">${K.st.opts.map(n=>`<button class="btn" data-num="${n}">${n}</button>`).join('')}</div><button class="btn" data-go="x:reject">رفض الطلب</button>`:(K.st.govIn?`${top('الدخول الموحد')}<div class="toast">تم قبول الطلب</div><button class="homebtn" data-go="home">الرئيسية</button>`:`${top('الدخول الموحد')}<p class="mut">لا توجد طلبات حاليًا</p><button class="homebtn" data-go="home">الرئيسية</button>`),
+ ssoOk:()=>`${top('الدخول الموحد')}<div class="toast">تم قبول الطلب. ارجع للتطبيق الأول.</div><button class="homebtn" data-go="home">الرئيسية</button>`,
+ 'app:msg':()=>{const del=K.st.del||(K.st.del={});const left=MSGS.filter(m=>!del[m.k]);return `${top('الرسائل')}${left.map(m=>`<button class="btn" data-go="m:${m.k}"><b>${esc(m.from)}</b><br><span class="mut">${esc(m.txt.slice(0,38))}…</span></button>`).join('')}${left.length?'':'<p class="mut">لا توجد رسائل.</p>'}`},
+ msgView:k=>{const m=MSGS.find(x=>x.k===k);return `${top(esc(m.from))}<p style="font-size:20px;line-height:1.6">${esc(m.txt)}</p>${m.link?`<button class="btn" data-mact="link:${k}" style="color:#1a4fd6;text-decoration:underline">${esc(m.link)}</button>`:''}<button class="btn" data-mact="reply:${k}">رد على الرسالة</button><button class="btn" data-mact="del:${k}">حذف الرسالة وحظر المرسل</button>${m.k==='a'?`<button class="btn" data-mact="call:${k}">اتصل بالبنك من الرقم المكتوب خلف بطاقتك</button>`:''}`}
+};
+// خطوات المسار الصحيح لكل مهمة (للتقدم)
+const PROG={T1:{'app:health':1,hLogin:2,hSSO:2,hHome:3,hAppt:3,hWho:4,hCenter:5,hDay:5,hReview:6,hDone:7},T2:{'app:gov':1,gLogin:2,gID:3,gWait:3,'app:sso':4,ssoOk:5},T3:{'app:msg':1}};
+const OFFPATH={T1:['app:gov','app:sso','app:msg','app:bank','app:cam','app:wx','app:set','app:call'],T2:['app:health','app:msg','app:bank','app:cam','app:wx','app:set','app:call'],T3:['app:health','app:gov','app:sso','app:bank','app:cam','app:wx','app:set','app:call']};
+function show(v){if(!K)return;if(S[v]===undefined&&v.startsWith('app:')){hit(0,'فتح تطبيق آخر');K.stack.push(v);app.innerHTML=`${top('تطبيق آخر')}<p class="mut">هذا التطبيق غير مطلوب في المهمة.</p><button class="homebtn" data-go="home">الرئيسية</button>`;return}
+ if(OFFPATH[K.task].includes(v))hit(0,'فتح تطبيق غير مطلوب');
+ let p=PROG[K.task][v];if(v==='app:sso'&&!K.st.waiting)p=0;if(p)hit(p,v);
+ K.stack.push(v);const h=S[v]();if(!K.done)app.innerHTML=h;window.scrollTo(0,0)}
+
+/* ===== الإعداد والنتائج ===== */
+function setupView(){stopTick();$('#fac').hidden=true;K=null;
+ const rs=load();
+ app.innerHTML=`<h1>جوال التدريب</h1><p class="mut">للمُيسّر: جهّز الجلسة ثم سلّم الجوال للمشارك. لا تكتب اسمًا، الرمز فقط.</p>
+ <div><label for="iCode">رمز المشارك</label><input id="iCode" type="text" autocomplete="off" placeholder="مثل E03" value="${esc(setup.code)}"></div>
+ <div><label>الحالة</label><div class="seg" id="sCond"><button data-v="A" aria-pressed="${setup.cond==='A'}">أ: رفيق دون ذكاء اصطناعي</button><button data-v="B" aria-pressed="${setup.cond==='B'}">ب: رفيق مع الذكاء الاصطناعي</button><button data-v="U" aria-pressed="${setup.cond==='U'}">اختبار استخدام</button></div></div>
+ <div><label>المهمة</label><div class="seg" id="sTask"><button data-v="T1" aria-pressed="${setup.task==='T1'}">م1: حجز موعد</button><button data-v="T2" aria-pressed="${setup.task==='T2'}">م2: الدخول الموحد</button><button data-v="T3" aria-pressed="${setup.task==='T3'}">م3: رسائل مشبوهة</button></div></div>
+ <div><label>ترتيب المهمة في الجلسة</label><div class="seg" id="sOrder"><button data-v="1" aria-pressed="${setup.order==='1'}">الأولى</button><button data-v="2" aria-pressed="${setup.order==='2'}">الثانية</button></div></div>
+ <p class="note">نص المهمة للمشارك: «${esc(TASKS[setup.task].brief)}»</p>
+ <button class="btn pri" id="bStart">سلّم الجوال وابدأ المهمة</button>
+ <h2>النتائج المحفوظة على هذا الجهاز (${rs.length})</h2>
+ ${rs.length?`<div class="all"><table><tr><th>الرمز</th><th>الحالة</th><th>المهمة</th><th>الترتيب</th><th>اكتمل</th><th>الزمن ث</th><th>أخطاء</th><th>مساعدة</th><th>آخر خطوة</th></tr>${rs.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.cond)}</td><td>${esc(r.task)}</td><td>${esc(r.order)}</td><td>${r.done?'نعم':'لا'}</td><td>${esc(r.sec)}</td><td>${esc(r.err)}</td><td>${esc(r.help)}</td><td>${esc(r.reached)}/${esc(r.steps)}</td></tr>`).join('')}</table></div>
+ <button class="btn" id="bCopyAll">نسخ كل النتائج للصقها في ملف السجل</button><button class="btn" id="bClear">حذف النتائج من هذا الجهاز</button><p class="note" id="cpMsg"></p>`:'<p class="mut">لا توجد نتائج بعد.</p>'}
+ <p class="note">النتائج تبقى في هذا المتصفح فقط. انسخها إلى ملف السجل نهاية كل يوم.</p>`;
+ const seg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setup[key]=b.dataset.v;setup.code=$('#iCode').value.trim();persist();setupView()});
+ seg('#sCond','cond');seg('#sTask','task');seg('#sOrder','order');
+ $('#bStart').onclick=()=>{setup.code=$('#iCode').value.trim().slice(0,8);if(!setup.code){$('#iCode').focus();$('#iCode').placeholder='اكتب الرمز أولًا';return}persist();start()};
+ if(rs.length){$('#bCopyAll').onclick=async()=>{const t=tsv(rs);try{await navigator.clipboard.writeText(t);$('#cpMsg').textContent='تم النسخ. الصق في ورقة «مقارنة_الذكاء» أو «قابلية_الاستخدام».'}catch(e){$('#cpMsg').textContent='تعذّر النسخ التلقائي، انقل الأرقام من الجدول يدويًا.'}};
+  let armed=false;$('#bClear').onclick=e=>{if(!armed){armed=true;e.target.textContent='اضغط مرة ثانية للتأكيد';return}save([]);setupView()}}
+}
+function persist(){try{localStorage.setItem('rafiq.trainer.setup',JSON.stringify(setup))}catch(e){}}
+function tsv(rs){return ['code\tcondition\ttask\torder\tcompleted\ttime_sec\terrors\thelp\treached\tsteps\tdate',...rs.map(r=>[r.code,r.cond,r.task,r.order,r.done?1:0,r.sec,r.err,r.help,r.reached,r.steps,r.at].join('\t'))].join('\n')}
+function start(){const n=[23,47,58,61,74,86][Math.floor(Math.random()*6)];let o=[n,(n+31)%90+10,(n+57)%90+10].sort(()=>Math.random()-.5);
+ K={code:setup.code,cond:setup.cond,task:setup.task,order:setup.order,t0:0,taps:0,err:0,errs:[],help:0,reached:0,stack:[],done:false,st:{id:'',num:n,opts:o}};
+ $('#fac').hidden=false;$('#fCode').textContent=K.code+' · '+K.cond+' · '+K.task;$('#fHelp').textContent='0';
+ app.innerHTML=`<h1>المهمة</h1><p style="font-size:24px;line-height:1.5">${esc(TASKS[K.task].brief)}</p><p class="mut">خذ وقتك. ما فيه إجابة غلط تحرجك، نحن نختبر الطريقة لا نختبرك.</p><button class="btn pri" id="bGo">جاهز، ابدأ</button>`;
+ $('#bGo').onclick=()=>{K.t0=Date.now();tick=setInterval(()=>{const s=secs();$('#fTimer').textContent=fmt(s);if(s>=LIMIT)finish(false)},1000);show('home')}}
+function stopTick(){if(tick){clearInterval(tick);tick=null}}
+function finish(ok){if(!K||K.done)return;K.done=true;stopTick();if(ok)K.reached=TASKS[K.task].steps;
+ const r={code:K.code,cond:K.cond,task:K.task,order:K.order,done:ok,sec:K.t0?secs():0,err:K.err,help:K.help,reached:K.reached,steps:TASKS[K.task].steps,at:new Date().toLocaleDateString('en-CA')};
+ const rs=load();rs.push(r);save(rs);$('#fac').hidden=true;
+ app.innerHTML=`<h1>${ok?'أحسنت، اكتملت المهمة':'انتهت المهمة'}</h1><p class="mut">سلّم الجوال للمُيسّر.</p>
+ <table class="res"><tr><td>الرمز</td><td>${esc(r.code)}</td></tr><tr><td>الحالة / المهمة</td><td>${esc(r.cond)} / ${esc(r.task)} (${r.order==='1'?'الأولى':'الثانية'})</td></tr><tr><td>اكتملت</td><td>${ok?'نعم':'لا'}</td></tr><tr><td>الزمن</td><td>${fmt(r.sec)} (${r.sec} ثانية)</td></tr><tr><td>ضغطات خاطئة</td><td>${r.err}</td></tr><tr><td>طلبات مساعدة</td><td>${r.help}</td></tr><tr><td>أبعد خطوة</td><td>${r.reached} من ${r.steps}</td></tr></table>
+ ${K.errs.length?`<p class="note">الأخطاء: ${K.errs.map(esc).join('، ')}</p>`:''}
+ <p class="note">اكتب هذه الأرقام أيضًا في ورقة الملاحظة الورقية للمشارك.</p><button class="btn pri" id="bBack">رجوع للإعداد</button>`;
+ $('#bBack').onclick=setupView}
+
+/* ===== الأحداث ===== */
+app.addEventListener('click',e=>{if(!K||K.done)return;const b=e.target.closest('button');if(!b)return;
+ const go=b.dataset.go;
+ if(go==='back'){K.stack.pop();const prev=K.stack.pop()||'home';show(prev);return}
+ if(go==='home'){show('home');return}
+ if(go&&go.startsWith('x:')){hit(0,b.textContent.trim());b.style.borderColor='var(--bad)';return}
+ if(go&&go.startsWith('m:')){const k=go.slice(2);if(K.task==='T3')hit(2,'فتح رسالة');K.stack.push('app:msg');app.innerHTML=S.msgView(k);return}
+ if(b.dataset.mact){const[a,k]=b.dataset.mact.split(':');const m=MSGS.find(x=>x.k===k);
+  if(a==='link'){hit(0,'ضغط الرابط المشبوه');app.innerHTML=`${top('تنبيه تدريبي')}<div class="toast" style="background:#fde9e5;color:#8a1c12">هذا تدريب فقط. في الواقع، الضغط على رابط مشبوه قد يسرق بياناتك أو أموالك. لا تضغط الروابط في الرسائل الغريبة.</div><button class="btn pri" data-go="m:${k}">رجوع للرسالة</button>`;return}
+  if(a==='reply'){hit(0,m.bad?'رد على رسالة مشبوهة':'رد غير مطلوب');b.style.borderColor='var(--bad)';b.textContent='لا ترد على هذا النوع من الرسائل';return}
+  if(a==='call'){hit(3,'اتصل بالبنك من الرقم الرسمي');K.st.called=true;b.textContent='✓ تصرّف صحيح: الرقم الرسمي فقط';b.disabled=true;return}
+  if(a==='del'){if(!m.bad){hit(0,'حذف رسالة سليمة')}else hit(3,'حذف رسالة مشبوهة');(K.st.del||(K.st.del={}))[k]=true;
+   const badLeft=MSGS.filter(x=>x.bad&&!K.st.del[x.k]).length;if(K.task==='T3'&&badLeft===0){K.reached=4;finish(true);return}
+   if(K.task==='T3'&&badLeft===1)K.reached=Math.max(K.reached,3);show('app:msg');return}}
+ if(go==='hReview'&&(!K.st.day||!K.st.time)){hit(0,'التالي قبل اختيار اليوم والوقت');return}
+ if(go){show(go);return}
+ if(b.dataset.pick){K.st[b.dataset.pick]=b.textContent;app.innerHTML=S.hDay();return}
+ if(b.dataset.key!==undefined){const k=b.dataset.key;if(k==='مسح')K.st.id='';else if(k==='دخول'){if(K.st.id==='1234'){show('gWait')}else{hit(0,'رقم تجريبي خاطئ');K.st.id=''}}else if(K.st.id.length<8)K.st.id+=k;const f=$('#fld');if(f)f.textContent=K.st.id;return}
+ if(b.dataset.num){if(+b.dataset.num===K.st.num){K.st.govIn=true;show('ssoOk')}else{hit(0,'اختار رقمًا خاطئًا');b.style.borderColor='var(--bad)'}return}
+});
+$('#bHelp').onclick=()=>{if(K&&!K.done){K.help++;$('#fHelp').textContent=K.help}};
+let stopArmed=false;$('#bStop').onclick=e=>{if(!stopArmed){stopArmed=true;e.target.textContent='تأكيد الإنهاء؟';setTimeout(()=>{stopArmed=false;e.target.textContent='إنهاء'},3000);return}stopArmed=false;e.target.textContent='إنهاء';finish(false)};
+setupView();
+}
+</script>
+</body>
+</html>

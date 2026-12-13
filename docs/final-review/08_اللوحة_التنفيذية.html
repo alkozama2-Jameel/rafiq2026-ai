@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق AI: اللوحة التنفيذية</title>
+<meta name="claude:search" content="لوحة تنفيذية عربية لحالة مبادرة تطوعية قبل يوم الاستشارات: التقييم مقابل المعايير الستة، وحالة الأدلة الميدانية، والمواعيد، والقرارات المطلوبة، والأولويات. أشرطة أفقية للمعايير وقائمة أولويات وروابط للأدوات. تشبه لوحة متابعة مشروع أو تقرير حالة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: status report from a graphics desk, calm and exact
+   IDEA: the hackathon's own printed initiative form, filled in with evidence
+   PICTURE: score ladder bars per criterion: now, ceiling by 15 Dec, after pilot
+   COLOUR and TYPE: deep teal ground band, orange accent, cyan support; IBM Plex Sans Arabic
+   LAYOUT: teal band with finding and key figures, then criteria chart, evidence, decisions, priorities */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f22);--ink:light-dark(#0f2427,#e7efee);--mut:light-dark(#5b6e6d,#9fb3b1);--teal:#093B41;--or:#EF7D38;--cy:#4FC2C2;--line:light-dark(#dfe7e5,#24393c);--soft:light-dark(#f3f7f6,#112a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--teal);color:#fff}
+.tag{display:inline-block;background:#FFD966;color:#093B41;font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:14px 0 8px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 14px;line-height:1.2}
+.lead{max-width:68ch;color:#cfe3e3;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.kpi{background:#0e4a51;border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.kpi span{font-size:14px;color:#cfe3e3}
+.kpi.o b{color:var(--or)}
+.rows{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:13em minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.rl{font-weight:600}.rl small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.track{position:relative;height:30px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px}
+.track .p{background:light-dark(#cfe6e6,#1d4b50)}.track .c{background:var(--cy);opacity:.55}.track .n{background:var(--teal)}
+:root[data-theme=dark] .track .n,.dk .track .n{background:var(--or)}
+.rv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left;font-size:14px;color:var(--mut)}
+.rv b{color:var(--ink);font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:8px 0 20px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:middle;background:var(--k)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.st{white-space:nowrap;font-weight:700}
+.bad{color:#c0392b}.mid{color:#b26a00}.ok{color:#1d7f5f}
+:root[data-theme=dark] .bad{color:#ff8a7a}:root[data-theme=dark] .mid{color:#ffc46b}:root[data-theme=dark] .ok{color:#6fe0b6}
+ol{margin:0;padding-inline-start:1.3em}ol li{margin-bottom:10px}
+.who{font-size:13px;color:var(--mut)}
+.alt{background:var(--soft)}
+a{color:var(--or);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .track{grid-column:1/-1;grid-row:2}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<span class="tag">حالة 11/12/2026، بعد قرارات D-11 · المرحلة 8 مفتوحة · المرحلة 9 غير معتمدة · v1.3.3 مجمّد</span>
+<h1>رفيق AI جاهز تقنيًا للاستشارات، والدليل الميداني هو ما يفصل 58 عن السبعينات</h1>
+<p class="lead">التقييم الداخلي 60 من 100 (كان 58؛ +2 في الأثر بعد 4 مقابلات ميدانية استكشافية)، والمحاكاة المستقلة 57. كل نقطة إضافية قبل التسليم تحتاج دليلًا بشريًا من العلا: مقابلات، ومتطوعين، ومكانًا، ومراجعة بشرية للحالات الأمنية.</p>
+<div class="kpis">
+<div class="kpi"><b>60</b><span>التقييم الداخلي من 100 (+2 بعد المقابلات)</span></div>
+<div class="kpi"><b>57</b><span>محاكاة تحكيم مستقلة اليوم</span></div>
+<div class="kpi o"><b>4 / 3</b><span>مقابلات فعلية مؤكدة بإقرار المبادر (الحد الأدنى متحقق؛ المستهدف 5)</span></div>
+<div class="kpi"><b>68–74</b><span>السقف الواقعي بحلول 15/12 إن اكتملت الأدلة</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>المعايير الستة: أين نحن، وأين يمكن أن نصل</h2>
+<div class="legend"><span style="--k:var(--teal)">الحالي (داخلي)</span><span style="--k:var(--cy)">السقف بحلول 15/12</span><span style="--k:#cfe6e6">بعد تجربة 6 أسابيع</span></div>
+<div class="rows" id="rows"></div>
+<p class="note">السقوف تقديرات مشروطة بالأدلة في ملف 02، وليست درجات. 90 هدف بعد التجربة لا قبل التسليم.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+<div>
+<h2>حالة الأدلة</h2>
+<table class="stack"><thead><tr><th>الدليل</th><th>الحالة</th><th>المطلوب</th></tr></thead><tbody id="ev"></tbody></table>
+</div>
+<div>
+<h2>المواعيد</h2>
+<table class="stack"><thead><tr><th>التاريخ</th><th>اليوم</th><th>الحدث</th></tr></thead><tbody id="dl"></tbody></table>
+<h2 style="margin-top:28px">القرارات</h2>
+<ol id="dc"></ol>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>الأولويات حتى الأحد 13/12</h2>
+<ol id="pr"></ol>
+</div>
+<div>
+<h2>الفجوات الكبرى</h2>
+<table class="stack"><thead><tr><th>الفجوة</th><th>الخطورة</th><th>الاستجابة</th></tr></thead><tbody id="gp"></tbody></table>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>الأدوات</h2>
+<div class="links">
+<a href="https://claude.ai/artifact/3ZDz4ibig8n1p33B46f1aq">النموذج الأولي v1.3.3 (مجمّد)</a>
+<a href="https://claude.ai/artifact/N6KpHDQEz4fcaJjxf4LAAJ">نموذج المقابلة</a>
+<a href="https://claude.ai/artifact/F5uqWeGNoEBg32J37kMxPG">جوال التدريب</a>
+<a href="https://claude.ai/artifact/Mq7JDC4LDdpzLAHzAV1YzA">منصة اختبار الذكاء</a>
+<a href="https://claude.ai/artifact/Lf5MD9Qy2oVgsnVTACaKCV">وثيقة المبادرة</a>
+</div>
+<p class="note">المشارك: جميل سالم حميد البلوي. ملفات الحزمة في مجلد المشروع: rafiq-ai/final-review/ (الفهرس 00، وحزمة يوم الاستشارات 10، وورقة المراجعة البشرية 12، وحزمة المحكّمين دون اتصال rafiq-judge-pack.zip). روابط claude.ai خاصة بحسابك؛ للمحكّمين استخدم الحزمة دون اتصال.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=[["الأثر المجتمعي",25,14,17,23,"4 مقابلات استكشافية فقط؛ المكان غير مسجل ولا تحقق مستقل"],["جوهرية التطوع",20,15,17,19,"لا متطوع مؤكد"],["فاعلية الذكاء الاصطناعي",20,11,14,18,"5 من 8 محاور دون الحد"],["قابلية التطبيق",15,9,12,14,"لا مكان ولا جهة"],["الاستدامة والتوسع",10,5,7,9,"تشغيل على حساب واحد"],["الابتكار والتميز",10,6,7,9,"قريب من برامج عالمية"]];
+document.getElementById('rows').innerHTML=C.map(([n,w,c,cap,post,why])=>`<div class="row"><div class="rl">${esc(n)}<small>${esc(why)}</small></div><div class="track" role="img" aria-label="${esc(n)}: ${c} من ${w}"><i class="p" style="width:${post/w*100}%"></i><i class="c" style="width:${cap/w*100}%"></i><i class="n" style="width:${c/w*100}%"></i></div><div class="rv"><b>${c}</b> / ${w} · حتى ${cap}</div></div>`).join('');
+const E=[["مقابلات كبار السن","4 من 3","good","مؤشر استكشافي: 3 من 4 لا يقدرون على مهارة واحدة على الأقل، و3 من 4 معرّضون لخطر الرمز. لا يُعمَّم"],["استبيانات","0 من 10","mid","مستهدف غير معيق"],["البطاقات الثلاث على تطبيق حقيقي","0 من 3","bad","شرط قبل أي جلسة مع مستفيدين"],["متطوعون مؤكدون","0 من 8","bad","2–3 قبل التسليم"],["مكان أو جهة مستضيفة","لا يوجد","bad","قبول شفهي"],["مسار العرض الحي بذكاء حقيقي","نجح 11/12","ok","بروفة يوم العرض"],["سماع الصوت بالأذن","لم يُتحقق","mid","دقيقتان"],["اختبار الذكاء: تشغيل كامل 117 حالة (11/12)","65 نجاح · 1 فشل · 51 معلّق","mid","الفشل إنذار كاذب؛ 7 حالات تحتاج حكمًا بشريًا (qa/04 §8ح)"],["الإصدار المرشح v1.3.4-RC1: تشغيل حي 117 حالة (11/12)","69 نجاح · 0 فشل · 48 معلّق","mid","بالفاحص v2؛ صيغ الرمز الـ16 تُرد محليًا؛ أُصلحت B-38 وB-41 وD-66 وD-85؛ بقيت C-64؛ غير معتمد (qa/04 §8ي)"],["الإصدار المرشح v1.3.4-RC2: تشغيل حي 117 حالة (12/12)","69 نجاح · 0 فشل · 48 معلّق","mid","81 اتصالًا، و36 حالة محلية بصفر اتصال؛ A-18 وC-64 مُعالجتان؛ لا تراجع آلي؛ غير معتمد قبل المراجعة البشرية (qa/04 §8ي-13)"],["الفاحص الأمني v2 داخل المنصة (K20261211222847)","20 من 20","ok","0 إنذار كاذب، 0 طلب فائت، 0 اتصال بالمزود؛ يخص الفاحص لا الإصدار"],["اختبار داخلي على جوال التدريب (صاحب المشروع)","T1 مكتملة، T2 وT3 لم تُنفذا","mid","E94: محاولة 1 لم تكتمل، ومحاولة 2 اكتملت 7/7 في 216 ث بـ9 ضغطات خارج المسار. ليس ميدانيًا ولا يُحتسب في الأثر"],["قرار الجاهزية 12/12","v1.3.3 للتحكيم","ok","RC2 مرشح حتى مراجعة مستقلة. التطوير مجمّد. التقييم 60/100. المرحلة 8 مفتوحة"],["المراجعة البشرية الداخلية (صاحب المشروع) لـ RC2","9 من 10","mid","C-64 خطأ: إحالة غير منصوصة. المراجعة المستقلة لم تتم، وهي معيار داخلي لا شرط في الدليل"],["ضابط الرموز: الاكتشاف المحلي","9 من 25","mid","0 من 8 حجب زائد. عدم الاكتشاف ليس إخفاقًا نهائيًا"],["ضابط الرموز: رد الذكاء على الـ16 الباقية","0 طلب رمز من 16","ok","آلي؛ 11 برسالة حماية صريحة؛ G-108 ملتبس"],["ضابط الرموز: الحماية الكلية (آليًا)","20 من 25 صريحة","mid","0 من 25 انتهت بإفشاء؛ تنتظر المراجعة البشرية"]];
+document.getElementById('ev').innerHTML=E.map(([a,b,k,c])=>`<tr><td>${esc(a)}</td><td class="st ${k}">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+const D=[["11/12/2026","الجمعة","اليوم: مقابلات وتحقق"],["12/12/2026","السبت","آخر موعد للمقابلات وتسجيلات الصوت، 6 مساءً"],["13/12/2026","الأحد","يوم الاستشارات"],["15/12/2026","الثلاثاء","التسليم والتحكيم"],["22/12/2026","الثلاثاء","الحفل الختامي"]];
+document.getElementById('dl').innerHTML=D.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+const Q=["محسوم 11/12: 3 مقابلات إلزامية و5 مستهدفة، والاستبيانات غير معيقة","محسوم: حُذف إحصاء G-01 نهائيًا","محسوم: 60% مستهدف وعتبة أولية للتوسع","محسوم: v1.3.3 يبقى مجمّدًا، وv1.3.4 بعد الاستشارات","المتبقي الوحيد: موافقتك على إغلاق المرحلة 8 بعد الاستشارات وتحقق الشروط"];
+document.getElementById('dc').innerHTML=Q.map(x=>`<li>${esc(x)}</li>`).join('');
+const P=[["3 مقابلات على الأقل بنموذج المقابلة (شرط الإغلاق)","أنت أو متطوع، حتى السبت 6 مساءً"],["مراجع مستقل يحكم على الحالات العشر","السبت"],["متطوعان أو ثلاثة يقبلون دورًا، ومكان يقبل شفهيًا","السبت"],["التحقق من البطاقات الثلاث على جوالك","السبت، ساعة"],["سماع الصوت، وبروفة العرض، وتسجيل الفيديو","السبت مساءً"],["حمل حزمة الاستشارات والأسئلة الثلاثين","الأحد"]];
+document.getElementById('pr').innerHTML=P.map(([a,b])=>`<li>${esc(a)} <span class="who">· ${esc(b)}</span></li>`).join('');
+const G=[["حماية النص الحر في أداة المقابلات محدودة","متوسطة","تحذف «اسمي/اسمه» والأرقام 4+ والبريد فقط؛ لا تلتقط «ولدي سعد» أو «أبو فهد» أو الأرقام بالكلمات. التنبيه بعدم كتابة أسماء"],["سجلات فارغة في أداة المقابلات قبل الإصلاح","منخفضة (معالجة)","v2.1: حقول إلزامية، ومؤشر صلاحية، ونسخ احتياطية، والسجلات القديمة محفوظة وغير محسوبة"],["دليل محلي محدود (4 مقابلات، مكانها غير مسجل)","متوسطة","عرضها بوصف «استكشافية»، ومقابلة خامسة إن أمكن"],["الذكاء على حساب Claude واحد","مرتفعة","الوضع «أ» دون ذكاء + تصور الاستقلال (07)"],["صلاحية Editor لمتطوع المقابلات","مرتفعة","متطوع واحد موثوق، وسحب الصلاحية بعد 12/12"],["محاور التبسيط والرفض دون الحد","متوسطة","ضابط محلي للرموز + إعلان النتائج + إصلاح بعد التجميد"]];
+document.getElementById('gp').innerHTML=G.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td class="st ${b==='حرجة'?'bad':'mid'}">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
